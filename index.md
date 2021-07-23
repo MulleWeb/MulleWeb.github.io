@@ -16,6 +16,7 @@ Library                                                                    | Des
 [MulleObjCJSMNFoundation](//github.com/MulleWeb/MulleObjCJSMNFoundation)   | JSON support 
 [MulleHoedown](//github.com/MulleWeb/MulleHoedown)                         | Markdown support
 [MulleZlib](//github.com/MulleWeb/MulleZlib)                               | Compression
+[MulleBase64](//github.com/MulleWeb/MulleBase64)                           | Base64 encoding and decoding
 [MulleScion](//github.com/MulleWeb/MulleScion)                             | TWiG like templates
 [MulleScionHTMLPreprocessor](//github.com/MulleWeb/MulleScionHTMLPreprocessor) | Preprocessor to convert fake HTML to MulleScion tags
 
