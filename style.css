@@ -109,6 +109,8 @@ a:hover { text-decoration: underline; }
 }
 
 .hero h1 {
+   position: relative;
+   width: fit-content;
    margin: 0 0 26px;
    color: var(--ink);
    font-family: var(--font-mono);
@@ -120,6 +122,97 @@ a:hover { text-decoration: underline; }
 .hero h1 .web {
    color: var(--ink-bright);
    margin-left: 0.09em;
+}
+.wordmark-text {
+   position: relative;
+   z-index: 1;
+   display: inline-block;
+}
+
+/* a single silhouette spider, after a two-minute wait: out from under the
+   wordmark, once around its edge, and back inside for good. Pure CSS/SVG. */
+.spider-layer {
+   position: absolute;
+   z-index: 0;
+   left: -0.35em;
+   top: -0.35em;
+   width: calc(100% + 0.7em);
+   height: calc(100% + 0.7em);
+   overflow: visible;
+   color: var(--ink);
+   pointer-events: none;
+}
+.spider {
+   opacity: 0;
+   transform-origin: 0 0;
+   animation: spider-walk 26s linear 120s 1 both,
+              spider-fade 26s linear 120s 1 both;
+}
+.spider-bob {
+   transform-origin: 0 0;
+   animation: spider-bob 0.31s ease-in-out 120s 84 both;
+}
+.leg {
+   transform-origin: 0 0;
+}
+.leg-a {
+   animation: spider-leg-a 0.62s ease-in-out 120s 42 both;
+}
+.leg-b {
+   animation: spider-leg-b 0.62s ease-in-out 120.31s 41 both;
+}
+
+@keyframes spider-walk {
+   0.00%  { transform: translate(238px, 64px) rotate(208.6deg); }
+   1.14%  { transform: translate(232px, 75px) rotate(222.3deg); }
+   2.49%  { transform: translate(222px, 86px) rotate(249.4deg); }
+   4.04%  { transform: translate(206px, 92px) rotate(270deg); }
+   13.66% { transform: translate(100px, 92px) rotate(270deg); }
+   21.83% { transform: translate(10px, 92px) rotate(270deg); }
+   23.22% { transform: translate(-4.14px, 86.14px) rotate(315deg); }
+   24.61% { transform: translate(-10px, 72px) rotate(360deg); }
+   29.88% { transform: translate(-10px, 14px) rotate(360deg); }
+   31.27% { transform: translate(-4.14px, -0.14px) rotate(405deg); }
+   32.66% { transform: translate(10px, -6px) rotate(450deg); }
+   42.64% { transform: translate(120px, -6px) rotate(450deg); }
+   53.54% { transform: translate(240px, -6px) rotate(450deg); }
+   63.52% { transform: translate(350px, -6px) rotate(450deg); }
+   70.06% { transform: translate(422px, -6px) rotate(450deg); }
+   71.45% { transform: translate(436.14px, -0.14px) rotate(495deg); }
+   72.84% { transform: translate(442px, 14px) rotate(540deg); }
+   78.10% { transform: translate(442px, 72px) rotate(540deg); }
+   79.49% { transform: translate(436.14px, 86.14px) rotate(585deg); }
+   80.88% { transform: translate(422px, 92px) rotate(630deg); }
+   93.78% { transform: translate(280px, 92px) rotate(630deg); }
+   95.59% { transform: translate(260px, 92px) rotate(630deg); }
+   97.09% { transform: translate(244px, 88px) rotate(644deg); }
+   98.51% { transform: translate(232px, 78px) rotate(669.8deg); }
+   99.42% { transform: translate(233px, 68px) rotate(725.7deg); }
+   100.00% { transform: translate(238px, 64px) rotate(771.3deg); }
+}
+
+@keyframes spider-fade {
+   0%    { opacity: 0; }
+   1.5%  { opacity: 0; }
+   4.5%  { opacity: 1; }
+   96.5% { opacity: 1; }
+   99.4% { opacity: 0; }
+   100%  { opacity: 0; }
+}
+
+@keyframes spider-bob {
+   0%, 100% { transform: translateY(0); }
+   50%      { transform: translateY(-0.6px); }
+}
+
+@keyframes spider-leg-a {
+   0%, 100% { transform: rotate(-7deg); }
+   50%      { transform: rotate(7deg); }
+}
+
+@keyframes spider-leg-b {
+   0%, 100% { transform: rotate(7deg); }
+   50%      { transform: rotate(-7deg); }
 }
 
 .hero-sub {
@@ -367,6 +460,7 @@ a:hover { text-decoration: underline; }
 /* --------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
    html { scroll-behavior: auto; }
+   .spider-layer { display: none; }
    *, *::before, *::after {
       animation-duration: 0.001ms !important;
       animation-iteration-count: 1 !important;

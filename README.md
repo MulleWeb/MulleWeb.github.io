@@ -9,8 +9,9 @@ JSON, XML, YAML, Base64 and zlib, Markdown and the MulleScion template engine.
   GitHub Pages serves the repository directly. No JavaScript, no build step.
 - **Style:** "Flat green index" — a dark green-black ground, flat matrix-green
   ink and one monospace face for everything. Hairline rules, square corners,
-  no effects, no CRT/monitor look, no illustrations and no ASCII art. Each
-  project card carries a tint derived from its emoji icon.
+  no effects, no CRT/monitor look, no page illustrations and no ASCII art.
+  Each project card carries a tint derived from its emoji icon. The one bit
+  of motion is a silhouette spider on the wordmark, described below.
 - **Social preview:** `assets/social.png` (1200×675) is a text-only green card
   rendered from `assets/social.html` and referenced as
   `assets/social.png?v=5`. Bump the `?v=` query whenever the card changes,
@@ -31,8 +32,16 @@ JSON, XML, YAML, Base64 and zlib, Markdown and the MulleScion template engine.
   tinted square chip, a plain `01` index from a CSS counter, and a subtle
   icon-coloured background tint. Hovering shifts the border, tint and name
   colour to the card's colour. There is no vertical stripe on the card.
-- All colours are flat: no scanlines, glows, text shadows or animations.
-- Everything visible is semantic HTML and CSS.
+- All colours are flat: no scanlines, glows or text shadows.
+- **The spider.** Two minutes after the page loads, a single silhouette spider
+  crawls out from under the wordmark, walks once around its edge and slips
+  back inside, then stays hidden. It is an inline SVG behind `.wordmark-text`
+  with pure CSS keyframes: a 26 s one-shot walk (`spider-walk`) around the
+  wordmark, an opacity fade (`spider-fade`), a body bob and alternating leg
+  gait phases. The animation delay is `120s` and the path is expressed in SVG
+  units against the wordmark box (100 units = 1em), so it scales with the
+  logo. Under `prefers-reduced-motion: reduce` the layer is hidden.
+- Everything else is semantic HTML and CSS; no JavaScript.
 
 Each project card's background tint, icon chip, index tint and hover colour
 come from the `--top` custom property set inline on that card. `--top` is
