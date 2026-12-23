@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="theme-color" content="#07100b">
+
+   <title>MulleWeb — HTTP, documents and the web in Objective-C</title>
+   <meta name="description" content="MulleWeb is the web and document toolkit for mulle-objc: HTTP servers and clients, URL and internet classes, JSON, XML, YAML, Base64, zlib, Markdown and the MulleScion template engine.">
+   <meta name="keywords" content="MulleWeb, mulle-objc, Objective-C, HTTP, web server, web client, URL, JSON, YAML, XML, Base64, zlib, Markdown, MulleScion, template engine, civetweb, libcurl, mulle-sde, BSD">
+   <meta name="robots" content="index,follow">
+   <meta name="author" content="Mulle kybernetiK (Nat!)">
+
+   <!-- social -->
+   <meta property="og:title" content="MulleWeb — HTTP, documents and the web in Objective-C">
+   <meta property="og:description" content="HTTP servers and clients, URL and internet classes, JSON, XML, YAML, Base64, zlib, Markdown and the MulleScion template engine for mulle-objc.">
+   <meta property="og:type" content="website">
+   <meta property="og:url" content="https://mulleweb.github.io/">
+   <meta property="og:site_name" content="MulleWeb">
+   <meta property="og:image" content="https://mulleweb.github.io/assets/social.png?v=5">
+   <meta property="og:image:type" content="image/png">
+   <meta property="og:image:width" content="1200">
+   <meta property="og:image:height" content="675">
+   <meta property="og:image:alt" content="MulleWeb — HTTP, documents and the web in Objective-C">
+   <meta name="twitter:card" content="summary_large_image">
+   <meta name="twitter:site" content="@mulle_nat">
+   <meta name="twitter:creator" content="@mulle_nat">
+   <meta name="twitter:title" content="MulleWeb — HTTP, documents and the web in Objective-C">
+   <meta name="twitter:description" content="HTTP servers and clients, URL and internet classes, JSON, XML, YAML, Base64, zlib, Markdown and the MulleScion template engine for mulle-objc.">
+   <meta name="twitter:image" content="https://mulleweb.github.io/assets/social.png?v=5">
+   <meta name="twitter:image:alt" content="MulleWeb — HTTP, documents and the web in Objective-C">
+
+   <link rel="stylesheet" href="style.css">
+   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+   <link rel="alternate" type="text/markdown" href="llms.txt" title="MulleWeb for AI assistants">
+
+   <script type="application/ld+json">
+   {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "MulleWeb",
+      "description": "The web and document toolkit for mulle-objc: HTTP servers and clients, URL and internet Foundation classes, JSON, XML, YAML, Base64 and zlib support, Markdown converters and the MulleScion template engine.",
+      "programmingLanguage": "Objective-C",
+      "runtimePlatform": ["Linux", "macOS", "Windows"],
+      "license": "https://opensource.org/licenses/BSD-3-Clause",
+      "url": "https://mulleweb.github.io/",
+      "codeRepository": "https://github.com/MulleWeb",
+      "keywords": ["MulleWeb", "mulle-objc", "Objective-C", "HTTP", "web server", "web client", "URL", "JSON", "YAML", "XML", "Base64", "zlib", "Markdown", "MulleScion", "template engine", "civetweb", "libcurl"],
+      "author": { "@type": "Person", "name": "Nat!", "url": "https://www.mulle-kybernetik.com/weblog" },
+      "isPartOf": { "@type": "SoftwareApplication", "name": "mulle-objc", "url": "https://mulle-objc.github.io/" }
+   }
+   </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<main id="main">
+
+   <!-- ============================================================ HERO -->
+   <section class="hero">
+      <div class="wrap hero-copy">
+         <p class="kicker">http · data · documents · mulle-objc</p>
+         <h1>Mulle<span class="web">Web</span></h1>
+         <p class="hero-sub">
+            HTTP servers and clients, URLs, JSON, XML, YAML, Base64 and zlib,
+            Markdown and the MulleScion template engine: the web and document
+            toolkit for mulle-objc, built on the MulleFoundation.
+         </p>
+      </div>
+   </section>
+
+   <!-- ========================================================== PROJECTS -->
+   <section class="section" id="projects">
+      <div class="gallery">
+         <a class="gcard" style="--top: #5ad6bd" href="https://github.com/MulleWeb/MulleWebFoundation" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🛸</span><span class="gcard-name">MulleWebFoundation</span></span>
+            <span class="gcard-desc">Foundation classes for URLs, HTTP, JSON, XML and compression — the umbrella under the client and server libraries. Bundles MulleBase64, MulleObjCExpatFoundation, MulleObjCHTTPFoundation, MulleObjCInetFoundation, MulleObjCJSMNFoundation and MulleZlib.</span>
+            <span class="gcard-repo">MulleWeb / MulleWebFoundation ↗</span>
+         </a>
+         <a class="gcard" style="--top: #f26e22" href="https://github.com/MulleWeb/MulleCivetWeb" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🦊</span><span class="gcard-name">MulleCivetWeb</span></span>
+            <span class="gcard-desc">A web server as a library, based on civetweb: create a MulleCivetWebServer, attach a request handler, and answer requests with MulleCivetWebResponse objects.</span>
+            <span class="gcard-repo">MulleWeb / MulleCivetWeb ↗</span>
+         </a>
+         <a class="gcard" style="--top: #4ec7e6" href="https://github.com/MulleWeb/MulleWebServer" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🤽🏻‍♂️</span><span class="gcard-name">MulleWebServer</span></span>
+            <span class="gcard-desc">A small web server library on the MulleFoundation: an HTTP server and JSON support, tying MulleCivetWebServer to MulleObjCOSFoundation for logging.</span>
+            <span class="gcard-repo">MulleWeb / MulleWebServer ↗</span>
+         </a>
+         <a class="gcard" style="--top: #6ab7bd" href="https://github.com/MulleWeb/MulleWebClient" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🕷️</span><span class="gcard-name">MulleWebClient</span></span>
+            <span class="gcard-desc">A small web client library written for the MulleFoundation: an HTTP client and JSON support. Experimental at this stage.</span>
+            <span class="gcard-repo">MulleWeb / MulleWebClient ↗</span>
+         </a>
+         <a class="gcard" style="--top: #e0455c" href="https://github.com/MulleWeb/MulleCurl" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🥌</span><span class="gcard-name">MulleCurl</span></span>
+            <span class="gcard-desc">Uses libcurl to GET and POST NSData from URLs through libcurl's easy interface. The curl library is compiled for HTTP(S) only.</span>
+            <span class="gcard-repo">MulleWeb / MulleCurl ↗</span>
+         </a>
+         <a class="gcard" style="--top: #99cc52" href="https://github.com/MulleWeb/MulleObjCInetFoundation" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">📠</span><span class="gcard-name">MulleObjCInetFoundation</span></span>
+            <span class="gcard-desc">Internet-related Foundation classes: adds NSURL and NSHost for mulle-objc.</span>
+            <span class="gcard-repo">MulleWeb / MulleObjCInetFoundation ↗</span>
+         </a>
+         <a class="gcard" style="--top: #edc43e" href="https://github.com/MulleWeb/MulleObjCHTTPFoundation" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🎫</span><span class="gcard-name">MulleObjCHTTPFoundation</span></span>
+            <span class="gcard-desc">Adds HTTP parsing support to NSURL plus HTML escaping and unescaping for NSString.</span>
+            <span class="gcard-repo">MulleWeb / MulleObjCHTTPFoundation ↗</span>
+         </a>
+         <a class="gcard" style="--top: #f5a62e" href="https://github.com/MulleWeb/MulleObjCJSMNFoundation" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌼</span><span class="gcard-name">MulleObjCJSMNFoundation</span></span>
+            <span class="gcard-desc">JSON parsing based on the jsmn parser, adding JSON capability for property lists via categories to NSPropertyListSerialization.</span>
+            <span class="gcard-repo">MulleWeb / MulleObjCJSMNFoundation ↗</span>
+         </a>
+         <a class="gcard" style="--top: #cf7e45" href="https://github.com/MulleWeb/MulleObjCYAMLFoundation" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🍲</span><span class="gcard-name">MulleObjCYAMLFoundation</span></span>
+            <span class="gcard-desc">YAML parsing and writing with libyaml. Plain scalars resolve the way Ruby's Psych does, and block-style output reads back as the same property list.</span>
+            <span class="gcard-repo">MulleWeb / MulleObjCYAMLFoundation ↗</span>
+         </a>
+         <a class="gcard" style="--top: #d6b085" href="https://github.com/MulleWeb/MulleObjCExpatFoundation" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">👴🏼</span><span class="gcard-name">MulleObjCExpatFoundation</span></span>
+            <span class="gcard-desc">Adds XML capability for property lists via categories to NSPropertyListSerialization, using libexpat.</span>
+            <span class="gcard-repo">MulleWeb / MulleObjCExpatFoundation ↗</span>
+         </a>
+         <a class="gcard" style="--top: #6096db" href="https://github.com/MulleWeb/MulleBase64" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">💬</span><span class="gcard-name">MulleBase64</span></span>
+            <span class="gcard-desc">Base64 encoding and decoding support for NSData.</span>
+            <span class="gcard-repo">MulleWeb / MulleBase64 ↗</span>
+         </a>
+         <a class="gcard" style="--top: #9fb7c7" href="https://github.com/MulleWeb/MulleZlib" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🐘</span><span class="gcard-name">MulleZlib</span></span>
+            <span class="gcard-desc">Zlib compression and decompression for NSData, with a compression-level variant and convenient compressed and decompressed properties.</span>
+            <span class="gcard-repo">MulleWeb / MulleZlib ↗</span>
+         </a>
+         <a class="gcard" style="--top: #de4f4a" href="https://github.com/MulleWeb/MulleHoedown" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">💃🏼</span><span class="gcard-name">MulleHoedown</span></span>
+            <span class="gcard-desc">Converts Markdown to HTML with hoedown. Shared markdownedString and markdownedData API with MulleCMarkGFM.</span>
+            <span class="gcard-repo">MulleWeb / MulleHoedown ↗</span>
+         </a>
+         <a class="gcard" style="--top: #f2a97e" href="https://github.com/MulleWeb/MulleCMarkGFM" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">💃🏼</span><span class="gcard-name">MulleCMarkGFM</span></span>
+            <span class="gcard-desc">GitHub Flavored Markdown via cmark-gfm, with tables, strikethrough, autolinks, task lists, footnotes and tagfilter. A drop-in replacement for MulleHoedown with the same API plus cmarkGFM methods.</span>
+            <span class="gcard-repo">MulleWeb / MulleCMarkGFM ↗</span>
+         </a>
+         <a class="gcard" style="--top: #6cd158" href="https://github.com/MulleWeb/MulleScion" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌱</span><span class="gcard-name">MulleScion</span></span>
+            <span class="gcard-desc">A modern template engine for Objective-C. Logic lives in {% %} tags, values in {{ }}, and datasources can be objects, plists, JSON or XML. A fork tailored for mulle-sde projects.</span>
+            <span class="gcard-repo">MulleWeb / MulleScion ↗</span>
+         </a>
+         <a class="gcard" style="--top: #b4c25d" href="https://github.com/MulleWeb/mulle-scion" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌱</span><span class="gcard-name">mulle-scion</span></span>
+            <span class="gcard-desc">The command-line tool for MulleScion, with a self-contained documentation webserver. JSON, Plist and XML files — even mixed — can be datasources for template variables.</span>
+            <span class="gcard-repo">MulleWeb / mulle-scion ↗</span>
+         </a>
+         <a class="gcard" style="--top: #4ca5ed" href="https://github.com/MulleWeb/MulleScionHTMLPreprocessor" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🥣</span><span class="gcard-name">MulleScionHTMLPreprocessor</span></span>
+            <span class="gcard-desc">Write MulleScion template code in HTML-lookalike tags. Reformat the HTML document and it doesn't destroy your template code (as much).</span>
+            <span class="gcard-repo">MulleWeb / MulleScionHTMLPreprocessor ↗</span>
+         </a>
+         <a class="gcard" style="--top: #c9b23f" href="https://github.com/MulleWeb/mulle-markdown" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">👯</span><span class="gcard-name">mulle-markdown</span></span>
+            <span class="gcard-desc">Turns Markdown into HTML as a static executable, with optional stylesheet linking or inlining and a mulle-markdown-preview helper that opens the result in a browser.</span>
+            <span class="gcard-repo">MulleWeb / mulle-markdown ↗</span>
+         </a>
+         <a class="gcard" style="--top: #ee6a45" href="https://github.com/MulleWeb/MulleBashStringExpansion" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🤯</span><span class="gcard-name">MulleBashStringExpansion</span></span>
+            <span class="gcard-desc">Bash-like string expansion: ${foo:-bar}, slicing, prefix and suffix removal, replacement and case conversion.</span>
+            <span class="gcard-repo">MulleWeb / MulleBashStringExpansion ↗</span>
+         </a>
+         <a class="gcard" style="--top: #43d1c8" href="https://github.com/MulleWeb/MulleJS" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🔰</span><span class="gcard-name">MulleJS</span></span>
+            <span class="gcard-desc">A JavaScript interpreter for Objective-C, built on mulle-quickjs. Experimental.</span>
+            <span class="gcard-repo">MulleWeb / MulleJS ↗</span>
+         </a>
+         <a class="gcard" style="--top: #f5d547" href="https://github.com/MulleWeb/mulle-quickjs" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">⚡</span><span class="gcard-name">mulle-quickjs</span></span>
+            <span class="gcard-desc">MicroQuickJS, a small JavaScript engine for embedded systems, about 10 kB of RAM and 100 kB of ROM. The engine underneath MulleJS.</span>
+            <span class="gcard-repo">MulleWeb / mulle-quickjs ↗</span>
+         </a>
+         <a class="gcard" style="--top: #e64b40" href="https://github.com/MulleWeb/mulle-web-developer" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🎒</span><span class="gcard-name">mulle-web-developer</span></span>
+            <span class="gcard-desc">mulle-sde extensions for MulleWeb: project templates for web clients and servers, and the build glue for Objective-C web projects.</span>
+            <span class="gcard-repo">MulleWeb / mulle-web-developer ↗</span>
+         </a>
+         <!--
+            Not published on GitHub yet — uncomment when the repo exists.
+
+         <a class="gcard" style="--top: #9b8cff" href="https://github.com/MulleWeb/mulle-markdown-linkcheck" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🔗</span><span class="gcard-name">mulle-markdown-linkcheck</span></span>
+            <span class="gcard-desc">Checks URLs in a markdown document and prints broken links. Uses MulleHoedown and MulleCurl.</span>
+            <span class="gcard-repo">MulleWeb / mulle-markdown-linkcheck ↗</span>
+         </a>
+         -->
+      </div>
+
+      <p class="gallery-note">
+         The modules are also standalone projects on
+         <a href="https://github.com/MulleWeb" rel="noopener">github.com/MulleWeb</a>,
+         if you want only one of them.
+      </p>
+   </section>
+
+</main>
+
+<footer class="site-footer">
+   <div class="wrap footer-inner">
+      <div class="footer-top">
+         <div class="footer-brand">
+            <p class="footer-logo"><span class="brand-mark" aria-hidden="true">MW</span> Mulle<span class="web">Web</span></p>
+            <p>HTTP, documents and the web for mulle-objc.</p>
+            <p class="footer-fine">By <a href="https://www.mulle-kybernetik.com/weblog" rel="noopener">Nat! (Mulle kybernetiK)</a>.</p>
+         </div>
+
+         <div class="footer-cols">
+            <div>
+               <h4>Elsewhere</h4>
+               <a href="https://github.com/MulleWeb" rel="noopener">Organization</a>
+               <a href="https://mulle-objc.github.io/" rel="noopener">mulle-objc</a>
+               <a href="https://mulle-core.github.io/" rel="noopener">mulle-core</a>
+               <a href="https://mulle-sde.github.io/" rel="noopener">mulle-sde</a>
+               <a href="https://mulle-cc.github.io/" rel="noopener">mulle-cc</a>
+               <a href="https://mulle-gfx.github.io/" rel="noopener">mulle-gfx</a>
+            </div>
+            <div>
+               <h4>Community</h4>
+               <a href="https://discord.gg/5PAnRR28aM" rel="noopener">Discord</a>
+            </div>
+         </div>
+      </div>
+
+      <div class="footer-bottom">
+         <p>© 2026 Nat! · Mulle kybernetiK · BSD-3-Clause</p>
+      </div>
+   </div>
+</footer>
+
+</body>
+</html>

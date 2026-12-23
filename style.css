@@ -1,0 +1,375 @@
+/* ==========================================================================
+   mulleweb.github.io — hand-written CSS for a static page.
+
+   "Flat green index": a dark green-black ground, flat matrix-green ink and
+   one monospace face for everything. Hairline rules, square corners, no
+   effects and no illustrations. Each project card carries a tint derived
+   from its icon. Deliberately not a CRT/terminal monitor, and unlike
+   mulle-gfx's warm serif plotter.
+   ========================================================================== */
+
+:root {
+   --bg:           #07100b;
+   --bg-soft:      #08140d;
+   --panel:        #0a1710;
+   --panel-2:      #0d1e15;
+
+   --line:         rgba(150, 255, 190, 0.13);
+   --line-strong:  rgba(150, 255, 190, 0.30);
+
+   --text:         #e6f4ea;
+   --muted:        #9db8a6;
+   --faint:        #6f8a79;
+
+   --ink:          #6dffa6;
+   --ink-bright:   #b6ffd0;
+   --ink-hi:       #d4ffe2;
+   --ink-dim:      #3c9a66;
+
+   --font-mono:    ui-monospace, "SFMono-Regular", "SF Mono", "Cascadia Code",
+                   "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono",
+                   monospace;
+
+   --maxw:   1180px;
+   --pad:    24px;
+}
+
+/* ------------------------------------------------------------------ reset */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+   scroll-behavior: smooth;
+   background: var(--bg);
+}
+
+body {
+   margin: 0;
+   background: var(--bg);
+   color: var(--text);
+   font-family: var(--font-mono);
+   font-size: 15px;
+   line-height: 1.62;
+   -webkit-font-smoothing: antialiased;
+   text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; }
+
+a {
+   color: var(--ink);
+   text-decoration: none;
+   text-underline-offset: 3px;
+}
+a:hover { text-decoration: underline; }
+
+::selection { background: var(--ink); color: var(--bg); }
+
+:focus-visible {
+   outline: 2px solid var(--ink);
+   outline-offset: 2px;
+}
+
+.skip-link {
+   position: absolute;
+   left: -999px;
+   top: 0;
+   z-index: 100;
+   padding: 10px 16px;
+   background: var(--ink);
+   color: var(--bg);
+   font-family: var(--font-mono);
+   font-size: 0.75rem;
+}
+.skip-link:focus { left: 0; }
+
+.wrap {
+   width: 100%;
+   max-width: var(--maxw);
+   margin: 0 auto;
+   padding-left: var(--pad);
+   padding-right: var(--pad);
+}
+
+/* ------------------------------------------------------------------- hero */
+.hero {
+   padding: clamp(72px, 11vw, 132px) 0 clamp(56px, 8vw, 96px);
+   border-bottom: 1px solid var(--line);
+}
+
+.hero-copy { max-width: 760px; }
+
+.kicker {
+   margin: 0 0 24px;
+   color: var(--ink);
+   font-family: var(--font-mono);
+   font-size: 0.66rem;
+   font-weight: 500;
+   letter-spacing: 0.14em;
+   text-transform: uppercase;
+}
+
+.hero h1 {
+   margin: 0 0 26px;
+   color: var(--ink);
+   font-family: var(--font-mono);
+   font-size: clamp(3.1rem, 9.5vw, 6.8rem);
+   font-weight: 700;
+   line-height: 0.9;
+   letter-spacing: -0.07em;
+}
+.hero h1 .web {
+   color: var(--ink-bright);
+   margin-left: 0.09em;
+}
+
+.hero-sub {
+   max-width: 64ch;
+   margin: 0;
+   color: var(--muted);
+   font-family: var(--font-mono);
+   font-size: clamp(0.96rem, 1.35vw, 1.06rem);
+   line-height: 1.7;
+}
+
+/* ---------------------------------------------------------------- section */
+.section {
+   width: 100%;
+   max-width: var(--maxw);
+   margin: 0 auto;
+   padding: clamp(40px, 5vw, 64px) var(--pad) clamp(64px, 8vw, 104px);
+}
+
+/* --------------------------------------------------------------- projects */
+.gallery {
+   counter-reset: gcard;
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(min(100%, 188px), 1fr));
+   gap: 10px;
+}
+
+.gcard {
+   counter-increment: gcard;
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   min-height: 0;
+   padding: 14px 14px 12px;
+   overflow: hidden;
+   background: var(--panel);
+   background: color-mix(in srgb, var(--top, var(--ink)) 4%, var(--panel));
+   border: 1px solid var(--line);
+   border-radius: 0;
+   text-decoration: none;
+   transition: transform 0.16s ease, border-color 0.16s ease,
+               background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.gcard::before {
+   content: counter(gcard, decimal-leading-zero);
+   position: absolute;
+   top: 10px;
+   right: 12px;
+   color: var(--faint);
+   color: color-mix(in srgb, var(--top, var(--faint)) 55%, var(--faint));
+   font-family: var(--font-mono);
+   font-size: 0.58rem;
+   letter-spacing: 0.06em;
+   opacity: 0.9;
+}
+.gcard:hover {
+   transform: translateY(-2px);
+   background: var(--panel-2);
+   background: color-mix(in srgb, var(--top, var(--ink)) 9%, var(--panel-2));
+   border-color: color-mix(in srgb, var(--top, var(--ink)) 55%, var(--line-strong));
+   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+   text-decoration: none;
+}
+
+.gcard-top {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   padding-right: 24px;
+}
+.gcard-icon {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   flex: none;
+   width: 30px;
+   height: 30px;
+   font-size: 0.95rem;
+   line-height: 1;
+   background: var(--panel);
+   background: color-mix(in srgb, var(--top, var(--ink)) 14%, transparent);
+   border: 1px solid var(--line);
+   border-color: color-mix(in srgb, var(--top, var(--ink)) 34%, transparent);
+   transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.gcard:hover .gcard-icon {
+   background: color-mix(in srgb, var(--top, var(--ink)) 24%, transparent);
+   border-color: color-mix(in srgb, var(--top, var(--ink)) 62%, transparent);
+}
+.gcard-name {
+   color: var(--text);
+   font-family: var(--font-mono);
+   font-size: 0.73rem;
+   font-weight: 600;
+   line-height: 1.35;
+   letter-spacing: 0;
+   overflow-wrap: anywhere;
+}
+.gcard:hover .gcard-name {
+   color: var(--ink);
+   color: color-mix(in srgb, var(--top, var(--ink)) 80%, white);
+}
+
+.gcard-desc {
+   margin-top: 8px;
+   color: var(--muted);
+   font-family: var(--font-mono);
+   font-size: 0.69rem;
+   line-height: 1.55;
+}
+.gcard-repo {
+   margin-top: auto;
+   padding-top: 11px;
+   color: var(--faint);
+   font-family: var(--font-mono);
+   font-size: 0.56rem;
+   letter-spacing: 0.01em;
+   overflow-wrap: anywhere;
+}
+.gcard:hover .gcard-repo { color: var(--top, var(--ink)); }
+
+.gallery-note {
+   max-width: 74ch;
+   margin: 18px 0 0;
+   color: var(--faint);
+   font-family: var(--font-mono);
+   font-size: 0.76rem;
+   line-height: 1.6;
+}
+
+/* ----------------------------------------------------------------- footer */
+.site-footer {
+   border-top: 1px solid var(--line);
+   background: var(--bg-soft);
+}
+
+.footer-inner { padding-top: 44px; padding-bottom: 26px; }
+
+.footer-top {
+   display: grid;
+   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.95fr);
+   gap: clamp(28px, 5vw, 64px);
+   padding-bottom: 34px;
+   border-bottom: 1px solid var(--line);
+}
+
+.footer-logo {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   margin: 0 0 13px;
+   color: var(--ink);
+   font-family: var(--font-mono);
+   font-size: 0.86rem;
+   font-weight: 600;
+}
+.footer-logo .web {
+   color: var(--ink-bright);
+   margin-left: 0.09em;
+}
+
+.brand-mark {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   min-width: 30px;
+   height: 24px;
+   padding: 0 5px;
+   border: 1px solid var(--ink-dim);
+   color: var(--ink);
+   font-family: var(--font-mono);
+   font-size: 0.62rem;
+   font-weight: 700;
+   line-height: 1;
+}
+
+.footer-brand > p {
+   max-width: 40ch;
+   margin: 0;
+   color: var(--faint);
+   font-family: var(--font-mono);
+   font-size: 0.76rem;
+   line-height: 1.6;
+}
+.footer-brand .footer-fine {
+   margin-top: 11px;
+   font-size: 0.62rem;
+}
+
+.footer-cols {
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 22px;
+}
+.footer-cols h4 {
+   margin: 0 0 10px;
+   color: var(--ink-dim);
+   font-family: var(--font-mono);
+   font-size: 0.58rem;
+   font-weight: 500;
+   letter-spacing: 0.14em;
+   text-transform: uppercase;
+}
+.footer-cols a {
+   display: block;
+   padding: 3px 0;
+   color: var(--muted);
+   font-family: var(--font-mono);
+   font-size: 0.73rem;
+}
+.footer-cols a:hover { color: var(--ink); }
+
+.footer-bottom {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   gap: 10px 24px;
+   padding-top: 19px;
+   color: var(--faint);
+   font-family: var(--font-mono);
+   font-size: 0.57rem;
+   letter-spacing: 0.03em;
+}
+.footer-bottom p { margin: 0; }
+
+/* -------------------------------------------------------------- responsive */
+@media (max-width: 780px) {
+   .footer-top { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+   :root { --pad: 18px; }
+
+   .hero { padding-top: 56px; }
+   .hero h1 { font-size: clamp(2.8rem, 14vw, 4.4rem); }
+
+   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+   .footer-cols { grid-template-columns: 1fr; }
+}
+
+/* --------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+   html { scroll-behavior: auto; }
+   *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+   }
+}

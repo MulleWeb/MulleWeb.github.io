@@ -1,0 +1,93 @@
+# MulleWeb
+
+> HTTP, documents and the web for mulle-objc. MulleWeb collects the HTTP and
+> internet libraries, data formats, Markdown converters and the MulleScion
+> template engine that sit on top of the MulleFoundation.
+
+## What it is
+
+MulleWeb is the web and document toolkit of the mulle ecosystem. It covers
+servers, clients, Foundation classes for the internet, structured data
+formats, Markdown and templates:
+
+- **Servers** — MulleCivetWeb, a "web server as a library" based on civetweb,
+  and MulleWebServer, an HTTP server with JSON support on the MulleFoundation.
+- **Clients** — MulleWebClient and MulleCurl (libcurl) for GET and POST,
+  sitting on MulleWebFoundation and the internet Foundation classes.
+- **Internet & HTTP** — `NSURL`, `NSHost`, HTTP parsing, and HTML escaping
+  and unescaping.
+- **Data formats** — JSON via jsmn, YAML via libyaml, XML via libexpat,
+  Base64 and zlib, all exposed through Foundation types such as `NSData`,
+  `NSString` and `NSPropertyListSerialization` categories.
+- **Documents & templates** — MulleHoedown and MulleCMarkGFM for Markdown to
+  HTML, MulleScion and its command-line tool, the HTML preprocessor for
+  MulleScion, and the mulle-markdown executable.
+- **JavaScript** — MulleJS, an experimental Objective-C JavaScript interpreter
+  built on mulle-quickjs (MicroQuickJS).
+- **Tooling** — MulleBashStringExpansion for bash-like string expansion and
+  mulle-web-developer, the mulle-sde extensions for MulleWeb projects.
+
+## Components
+
+Every component is also a standalone project on GitHub.
+
+- `MulleWebFoundation` — Foundation classes for URLs, HTTP, JSON, XML and
+  compression; bundles MulleBase64, MulleObjCExpatFoundation,
+  MulleObjCHTTPFoundation, MulleObjCInetFoundation,
+  MulleObjCJSMNFoundation and MulleZlib
+- `MulleCivetWeb` — web server as a library, based on civetweb
+- `MulleWebServer` — HTTP server and JSON support on the MulleFoundation
+- `MulleWebClient` — small HTTP client library with JSON support (experimental)
+- `MulleCurl` — GET and POST `NSData` with libcurl's easy interface, HTTP(S) only
+- `MulleObjCInetFoundation` — `NSURL` and `NSHost`
+- `MulleObjCHTTPFoundation` — HTTP parsing for `NSURL`, HTML escaping for `NSString`
+- `MulleObjCJSMNFoundation` — JSON parsing via jsmn; property-list integration
+- `MulleObjCYAMLFoundation` — YAML parsing and writing via libyaml
+- `MulleObjCExpatFoundation` — XML capability for property lists via libexpat
+- `MulleBase64` — Base64 encode and decode for `NSData`
+- `MulleZlib` — zlib compression and decompression for `NSData`
+- `MulleHoedown` — Markdown to HTML with hoedown
+- `MulleCMarkGFM` — GitHub Flavored Markdown via cmark-gfm; drop-in
+  replacement for MulleHoedown
+- `MulleScion` — template engine for Objective-C: `{% %}` logic, `{{ }}` values
+- `mulle-scion` — MulleScion command-line tool and self-contained docs server
+- `MulleScionHTMLPreprocessor` — HTML-lookalike tags for MulleScion templates
+- `mulle-markdown` — static Markdown to HTML executable, with a preview helper
+- `MulleBashStringExpansion` — bash-like string expansion such as `${foo:-bar}`
+- `MulleJS` — experimental JavaScript interpreter for Objective-C
+- `mulle-quickjs` — MicroQuickJS, the small embedded JavaScript engine under MulleJS
+- `mulle-web-developer` — mulle-sde extensions and project templates for MulleWeb
+
+## Building
+
+MulleWeb components are CMake projects written for mulle-objc and the
+MulleFoundation. Use [mulle-sde](https://mulle-sde.github.io/) to add and build
+one, or install it from GitHub:
+
+```sh
+mulle-sde add github:MulleWeb/MulleCivetWeb
+```
+
+```sh
+mulle-sde install --prefix /usr/local \
+   https://github.com/MulleWeb/MulleCivetWeb/archive/latest.tar.gz
+```
+
+Each repository also supports a manual CMake build and install into a prefix.
+
+## Related projects
+
+- mulle-objc — the language and runtime ecosystem: https://mulle-objc.github.io/
+- MulleFoundation — the Foundation these libraries build on:
+  https://github.com/MulleFoundation
+- mulle-sde — dependency and build tooling: https://mulle-sde.github.io/
+- mulle-core — the amalgamated C library underneath: https://mulle-core.github.io/
+- mulle-cc — the C and Objective-C compiler: https://mulle-cc.github.io/
+- mulle-gfx — 2D geometry, colour and raster in plain C: https://mulle-gfx.github.io/
+
+## Links
+
+- Homepage: https://mulleweb.github.io/
+- Organization: https://github.com/MulleWeb
+- Discord: https://discord.gg/5PAnRR28aM
+- Author: Nat! (Mulle kybernetiK), https://www.mulle-kybernetik.com/weblog
